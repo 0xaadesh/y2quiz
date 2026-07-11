@@ -13,7 +13,7 @@ A lightweight FastAPI application and web dashboard that extracts English subtit
 - **Subtitle Extraction**: Extracts available manual or auto-generated English subtitle tracks directly from any YouTube video.
 - **Transcript Cleaning**: Post-processes subtitle files (SRT) to strip out line indices, timestamps, styling markup, and duplicate consecutive lines for clean reading.
 - **AI Quiz Generation**: Integrates with Groq and Llama 4 Scout to build custom, multiple-choice quizzes with a user-specified number of questions.
-- **Interactive UI**: A single-page Brutalist-style web dashboard to list subtitles, download transcripts, generate quizzes, view questions, check answers, and download structured quizzes as JSON.
+- **Interactive UI & Exports**: A single-page Brutalist-style web dashboard to list subtitles, download transcripts, generate quizzes, view questions, check answers, and export quizzes. Supports downloading in standard **JSON** format and Moodle-compatible **GIFT** text format.
 
 ## Demonstration Video
 <video src="https://github.com/user-attachments/assets/a09ea855-a386-483c-8d6e-0c13184affa9" controls width="100%"></video>
@@ -42,7 +42,10 @@ sequenceDiagram
     API->>Groq: Request quiz generation with transcript using Llama-4-Scout
     Groq-->>API: Return validated JSON quiz structure
     API-->>UI: Return quiz payload (JSON)
-    UI-->>User: Render interactive quiz & enable download
+    UI-->>User: Render interactive quiz options
+    User->>UI: Click "Download JSON" or "Download GIFT"
+    UI->>UI: Formulate download (or convert to GIFT format text for Moodle)
+    UI-->>User: Download file to local disk
 ```
 
 ## File Structure
